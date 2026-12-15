@@ -160,6 +160,16 @@ def _auto_pass():
     return None
 
 
+def stop_timer():
+    """Remove the pending automatic pass (called when the add-on is unregistered)."""
+    try:
+        if bpy.app.timers.is_registered(_auto_pass):
+            bpy.app.timers.unregister(_auto_pass)
+    except Exception:
+        pass
+    _state["timer"] = False
+
+
 def _on_change(self, context):
     if _state["suspend"]:
         return

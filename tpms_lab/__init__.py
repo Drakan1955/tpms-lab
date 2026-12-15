@@ -1,6 +1,6 @@
 bl_info = {
     "name": "TPMS Lab",
-    "author": "Drakan & Claude",
+    "author": "Drakan",
     "version": (1, 0, 0),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar (N) > TPMS Lab  |  Add > Mesh > TPMS Lab",
@@ -26,6 +26,7 @@ def register():
 
 
 def unregister():
+    tpms_props.stop_timer()
     bpy.types.VIEW3D_MT_mesh_add.remove(tpms_ui.menu_add)
     del bpy.types.Object.tpms_lab
     for c in reversed(tpms_ops.CLASSES + tpms_ui.CLASSES):

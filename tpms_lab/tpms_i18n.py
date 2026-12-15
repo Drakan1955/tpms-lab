@@ -105,6 +105,8 @@ _IT = {
 _OPERATORS = ("Variant", "Surprise", "Build at full detail", "Freeze")
 
 _TRANSLATIONS = {"it_IT": {("*", k): v for k, v in _IT.items()}}
+# contesto proprio: Blender traduce già "Surface" (con un refuso: "Superfice")
+_TRANSLATIONS["it_IT"][("TPMSLab", "Surface")] = _IT["Surface"]
 for _k in _OPERATORS:
     _TRANSLATIONS["it_IT"][("Operator", _k)] = _IT[_k]
 
